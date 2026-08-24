@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER ARENA // TACTICAL OS</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="fx-scanlines"></div>
+    <div class="fx-vignette"></div>
+
+    <div id="boot-sequence" class="screen active">
+        <div class="boot-text">
+            <p>> INITIALIZING CYBER ARENA...</p>
+            <p>> SYSTEM CHECK... <span class="text-green">OK</span></p>
+            <p>> WEAPONS CORE... <span class="text-green">ONLINE</span></p>
+            <p>> TACTICAL HUD... <span class="text-green">ONLINE</span></p>
+            <p class="blink">> MISSION READY. PRESS ANY KEY.</p>
+        </div>
+    </div>
+
+    <div id="main-menu" class="screen">
+        <div class="menu-container glass-panel clip-edges">
+            <h1 class="glitch" data-text="CYBER ARENA">
+                CYBER
+                <span class="text-cyan">ARENA</span>
+            </h1>
+
+            <p class="subtitle">
+                TACTICAL COMBAT SIMULATOR v2.0
+            </p>
+
+            <button id="btn-start" class="cyber-btn">
+                START MISSION
+            </button>
+
+            <button id="btn-settings" class="cyber-btn">
+                LOADOUT
+            </button>
+        </div>
+    </div>
+
+    <div id="end-screen" class="screen">
+        <div class="menu-container glass-panel clip-edges">
+            <h1 id="end-title">
+                MISSION FAILED
+            </h1>
+
+            <div class="stats-grid">
+                <div>
+                    SCORE:
+                    <span id="end-score" class="text-cyan">
+                        000000
+                    </span>
+                </div>
+
+                <div>
+                    KILLS:
+                    <span id="end-kills" class="text-cyan">
+                        0
+                    </span>
+                </div>
+
+                <div>
+                    WAVE:
+                    <span id="end-wave" class="text-cyan">
+                        0
+                    </span>
+                </div>
+            </div>
+
+            <button id="btn-retry" class="cyber-btn mt-2">
+                REDEPLOY
+            </button>
+        </div>
+    </div>
+
+    <div id="game-hud" class="screen">
+
+        <div class="hud-panel top-left glass-panel clip-bottom-right">
+
+            <div class="player-header">
+                <div class="avatar"></div>
+
+                <div class="name-block">
+                    <h2>
+                        SHADOW
+                        <span class="text-cyan">
+                            // YOU
+                        </span>
+                    </h2>
+
+                    <div class="status-indicator">
+                        ONLINE
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-bar-container">
+                <div class="stat-label">
+                    HP
+                    <span id="val-hp">
+                        100/100
+                    </span>
+                </div>
+
+                <div class="bar-bg">
+                    <div
+                        id="bar-hp"
+                        class="bar-fill bg-cyan"
+                    ></div>
+                </div>
+            </div>
+
+            <div class="stat-bar-container">
+                <div class="stat-label">
+                    ARMOR
+                    <span id="val-armor">
+                        100/100
+                    </span>
+                </div>
+
+                <div class="bar-bg">
+                    <div
+                        id="bar-armor"
+                        class="bar-fill bg-yellow"
+                    ></div>
+                </div>
+            </div>
+
+            <div class="stat-bar-container">
+                <div class="stat-label">
+                    ENERGY
+                    <span id="val-energy">
+                        100/100
+                    </span>
+                </div>
+
+                <div class="bar-bg">
+                    <div
+                        id="bar-energy"
+                        class="bar-fill bg-magenta"
+                    ></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hud-panel top-center glass-panel clip-bottom">
+
+            <h2 class="mission-title">
+                CYBER
+                <span class="text-cyan">
+                    ARENA
+                </span>
+            </h2>
+
+            <div class="mission-target">
+                TARGET:
+                <span id="val-kills" class="text-cyan">
+                    0
+                </span>
+                /
+                <span id="val-target">
+                    15
+                </span>
+                KILLS
+            </div>
+
+            <div class="mission-sub">
+                <span id="val-level">
+                    LEVEL 01
+                </span>
+                |
+                WAVE
+                <span id="val-wave">
+                    01
+                </span>
+            </div>
+
+        </div>
+
+        <div class="hud-panel top-right glass-panel clip-bottom-left">
+
+            <div class="score-label">
+                SCORE
+            </div>
+
+            <div id="val-score" class="score-value">
+                000000
+            </div>
+
+            <div id="val-combo" class="combo-value text-yellow">
+                COMBO x1
+            </div>
+
+        </div>
+
+        <div class="hud-panel bottom-left glass-panel clip-top-right">
+
+            <div class="minimap-container">
+                <div id="minimap-blips"></div>
+            </div>
+
+        </div>
+
+        <div class="hud-panel bottom-right glass-panel clip-top-left">
+
+            <div class="weapon-info">
+
+                <h3 id="val-weapon-name" class="text-cyan">
+                    ASSAULT RIFLE
+                </h3>
+
+                <div class="ammo-block">
+
+                    <span id="val-ammo" class="ammo-current">
+                        30
+                    </span>
+
+                    <span class="ammo-max">
+                        /
+                        <span id="val-max-ammo">
+                            90
+                        </span>
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="abilities-grid">
+
+                <div class="ability-slot" id="ab-dash">
+                    <div class="key">
+                        SHIFT
+                    </div>
+
+                    <div class="name">
+                        DASH
+                    </div>
+
+                    <div class="cooldown">
+                        READY
+                    </div>
+                </div>
+
+                <div class="ability-slot" id="ab-emp">
+                    <div class="key">
+                        Q
+                    </div>
+
+                    <div class="name">
+                        EMP
+                    </div>
+
+                    <div class="cooldown">
+                        READY
+                    </div>
+                </div>
+
+                <div class="ability-slot" id="ab-shield">
+                    <div class="key">
+                        E
+                    </div>
+
+                    <div class="name">
+                        SHIELD
+                    </div>
+
+                    <div class="cooldown">
+                        READY
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div
+            id="announcement"
+            class="announcement text-yellow"
+        ></div>
+
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
